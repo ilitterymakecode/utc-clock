@@ -2,17 +2,16 @@ const http = require('http');
 
 const server = http.createServer((req, res) => {
   const now = new Date();
-  const timeStr = [
-    String(now.getUTCHours()).padStart(2, '0'),
-    String(now.getUTCMinutes()).padStart(2, '0'),
-    String(now.getUTCSeconds()).padStart(2, '0')
-  ].join(':');
+  const hours = String(now.getUTCHours()).padStart(2, '0');
+  const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+  const seconds = String(now.getUTCSeconds()).padStart(2, '0');
 
-  // Convert each character into its ASCII code array for Build Logic
-  const bytes = Array.from(timeStr).map(ch => ch.charCodeAt(0));
+  const payload = {
+    value: `${hours}:${minutes}:${seconds}`
+  };
 
   res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify(bytes));
+  res.end(JSON.stringify(payload));
 });
 
 const PORT = process.env.PORT || 3000;
