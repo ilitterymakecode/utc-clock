@@ -1,23 +1,18 @@
 const http = require('http');
 
 const server = http.createServer((req, res) => {
-  const now = new Date();
-  const timeStr = [
-    String(now.getUTCHours()).padStart(2, '0'),
-    String(now.getUTCMinutes()).padStart(2, '0'),
-    String(now.getUTCSeconds()).padStart(2, '0')
-  ].join(':');
+  const totalSeconds = Math.floor(Date.now() / 1000);
+  const secondsToday = totalSeconds % 86400;
 
-  const bits = [];
-  for (let i = 0; i < timeStr.length; i++) {
-    const code = timeStr.charCodeAt(i);
-    for (let b = 7; b >= 0; b--) {
-      bits.push((code >> b) & 1);
-    }
-  }
+  const hours = Math.floor(secondsToday / 3600);
+  const minutes = Math.floor((secondsToday % 3600) / 60);
+  const seconds = secondsToday % 60;
+
+  const pad = (n) => (n < 10 ? '0' + n : '' + n);
+  const timeStr = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 
   res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify(bits));
+  res.end(JSON.stringify({ value: timeStr }));
 });
 
 const PORT = process.env.PORT || 3000;
